@@ -35,33 +35,35 @@ How are different segments of Kenya's tourism industry performing, and what do r
 > Don’t just say “dashboard done.”
 > Share the “aha!” moments. They matter more than the visuals.
 
-**The main finding:** Kenya's tourism volumes have recovered and are growing, but growth is slowing and capacity is not being fully used. Activity is also concentrated in a few places and a few entry points.
+**The main finding:** Kenya's tourism volumes have recovered and are growing, but growth is slowing and capacity is not being fully used. Activity is also concentrated in a few places.
 
-### 1. Tourism demand: growth continues, but is slowing
+1. **Tourism demand: growth continues, but is slowing**
 
-- Arrivals rose from **2.09 million (2023) to 2.55 million (2025)**, with growth slowing from 15.07% to 6.22%.
-- August is the peak month; March and April are the recurring low season. March 2025 was the only month with negative year-on-year growth (-6.93%).
-- **JKIA handled 67.43% of arrivals** in 2025, but its share fell by 3.42 percentage points as MIA grew 49.87% between 2023 and 2025.
-- Holiday travel is the largest purpose (**47.80%** of arrivals). Business arrivals grew fastest (+30.23%) while transit fell 18.49%.
-- Africa (36.95%) and Europe (29.97%) account for the largest regional shares of departing visitors; the USA is the largest single country (222,500).
+Arrivals rose to 2.55 million (2025), but growth halved from 15.07% in 2024 to 6.22% in 2025.
 
-### 2. Accommodation: capacity grew faster than demand
+JKIA handled 67.43% of arrivals, but MIA grew fastest (+49.87% since 2023).
 
-- Occupied bed-nights nearly doubled from **5.88 million (2015) to 11.56 million (2025)**.
-- In 2025, occupied bed-nights grew **12.61%** but available bed-nights grew **17.11%**, so occupancy fell to 27.8%, still below the 2019 peak of **33.8%**.
-- **Coastal Beach accounts for 42.74%** of occupied bed-nights; Nairobi High Class (17.07%) and Central (10.11%) follow. Coastal Hinterland grew fastest (+612.92% since 2015); six of ten zones are above 2019 levels.
+Holiday travel drives demand (47.80%), while transit fell by 18.49%.
 
-### 3. Attractions: wildlife is pulling ahead of cultural sites
+2. **Accommodation: capacity grew faster than demand**
 
-- In 2025, parks and reserves recorded about **3.95 million visits against 1.11 million** at museums and historical sites, **33% and 12% above 2019** respectively.
-- Museum visits are concentrated: the top six sites hold 91.18% of visits, and 11 of 23 comparable sites are above 2019 levels. Narok grew most (+1,640% since 2015) while Hyrax Hill is 94.12% below 2019.
-- Kenyan citizens make up **64.77%** of park visitors. Non-resident foreigners recovered strongest (+43.85% against 2019) while resident foreigners are still 10.07% below 2019.
+Occupied bed-nights nearly doubled between 2015 and 2025, from 5.88 million to 11.56 million.
 
-### 4. Conference tourism: more events, lower international participation
+However, available bed-nights grew 17.11% while occupied grew only 12.61%. As a result, occupancy fell to 27.8% (below the 2019 peak of 33.8%).
 
-- Local conferences rose from 3,199 to **12,671** (2015 to 2025) and international from 218 to 998.
-- International delegates are still **46.25% below 2019**, even though conference numbers have passed 2019 levels.
-- Local occupancy rose to 10.8%, but international occupancy fell from 2.0% to 1.1%. **Capacity utilisation is 11.9%**, below the 2019 peak of 12.6%.
+Coastal Beach accounts for 42.74% of all occupied bed-nights.
+
+3. **Attractions: wildlife is pulling ahead of cultural sites**
+
+Parks and reserves recorded 3.95 million visits versus 1.11 million at museums and historical sites. This is a 3.6x gap.
+
+Wildlife visits are 33% above 2019 levels, while cultural sites are only 12% above 2019 and fell 3.66% in 2025.
+
+4. **Conference tourism: massive growth, but international lag remains**
+
+Local conferences surged to 12,671, and international conferences more than quadrupled from 218 (2019) to 998 (2025).
+
+However, international delegates are still 46.25% below 2019 levels, and overall capacity utilisation sits at only 11.9%.
 
 ---
 
