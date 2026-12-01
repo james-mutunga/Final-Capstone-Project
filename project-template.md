@@ -27,7 +27,7 @@ How are different segments of Kenya's tourism industry performing, and what do r
 - **Python and Pandas (Jupyter Notebook):** extraction of nine KNBS tables from the Excel workbook, cleaning, reshaping and analysis. The notebook runs from top to bottom after a kernel restart.
 - **Data validation:** every extracted table is checked against the totals KNBS reports (for example monthly arrivals against annual totals, and park and museum sums against the TOTAL rows), within rounding tolerance, so errors stop the notebook instead of passing silently.
 - **Tableau Public:** interactive charts and dashboards built from thirteen cleaned CSV files exported to `data/processed`.
-- **Google BigQuery (SQL):** four cleaned tables loaded into a `kenya_tourism` dataset; five queries in `sql/` reproduce key findings (purpose shares, JKIA share, accommodation growth using `LAG`, and conference delegate recovery), and each matches the pandas results.
+- **Google BigQuery (SQL):** nine cleaned tables loaded into a `kenya_tourism` dataset; six queries in `sql/` reproduce a key finding for each segment (purpose shares, JKIA share, accommodation growth using `LAG`, wildlife vs cultural visits, and conference delegate recovery), and each matches the pandas results.
 - **Data source:** Kenya National Bureau of Statistics (KNBS), Economic Survey 2026, Chapter 12: Tourism Sector (Tables 12.1, 12.2, 12.4, 12.7, 12.8, 12.11, 12.12, 12.12 (2) and 12.13).
 
 ---
