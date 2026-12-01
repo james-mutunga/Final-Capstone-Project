@@ -4,3 +4,4 @@ venv/
 data/
 __pycache__/
 .ipynb_checkpoints/~*.twbr
+.streamlit/secrets.toml
