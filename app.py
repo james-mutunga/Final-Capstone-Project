@@ -8,7 +8,7 @@ from google.oauth2 import service_account
 st.set_page_config(page_title="Kenya Tourism 2015–2025", layout="wide")
 
 # Paste your Tableau Public link between the quotes to embed it on the LIVE DASHBOARD tab
-TABLEAU_URL = "https://public.tableau.com:9443/views/kenya_tourism_analysis/KenyaTourismStory?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link"
+TABLEAU_URL = "https://public.tableau.com/app/profile/james.mutunga/viz/kenya_tourism_analysis/KenyaTourismStory"
 
 DATASET = "organic-depth-515108-s8.kenya_tourism"
 
