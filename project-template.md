@@ -7,7 +7,7 @@ Headline growth can hide what is happening inside these segments. International 
 
 **Problem statement:**
 
-There is a need to examine the performance of these segments individually and collectively, compare their trends, and identify areas of growth, opportunity and underperformance that may require further attention.
+Kenya's visitors are back after COVID. But a headline saying "tourism is back" doesn't tell us if every step of a visitor's trip (arriving, staying, visiting, meeting) has recovered too.
 
 **Audience:**
 
@@ -15,7 +15,12 @@ Tourism stakeholders, policymakers, tourism businesses, conference organisers an
 
 **Core question:**
 
-How are different segments of Kenya's tourism industry performing, and what do recent tourism trends reveal about their growth, opportunities and areas requiring attention?
+Following the visitor's trip, which parts of Kenya's tourism have truly bounced back? Four questions, one per step:
+
+1. **Arrive:** How many came?
+2. **Stay:** How full are the hotels?
+3. **Visit:** Where do they go?
+4. **Meet:** Are venues being used?
 
 ---
 
@@ -29,7 +34,7 @@ How are different segments of Kenya's tourism industry performing, and what do r
 - **Tableau Public:** interactive charts and dashboards built from thirteen cleaned CSV files exported to `data/processed`.
 - **Google BigQuery (SQL):** nine cleaned tables loaded into a `kenya_tourism` dataset; seven queries in `sql/` reproduce a key finding for each segment (purpose shares, JKIA share, accommodation growth using `LAG`, wildlife vs cultural visits, conference delegate recovery) and use a `JOIN` on `Year` to compare all four segments side by side. Each result matches the pandas analysis.
 - **Data source:** Kenya National Bureau of Statistics (KNBS), Economic Survey 2026, Chapter 12: Tourism Sector (Tables 12.1, 12.2, 12.4, 12.7, 12.8, 12.11, 12.12, 12.12 (2) and 12.13).
-- **Streamlit (deployment):** an interactive web app that queries BigQuery live and shows the KPIs and four segment charts: [View the app](https://kenya-tourism-2025.streamlit.app/)
+- **Streamlit (deployment):** a slide-style web app, one slide per step of the trip, that queries BigQuery live and shows the Tableau and notebook charts with their findings: [View the app](https://kenya-tourism-2025.streamlit.app/)
 
 ---
 

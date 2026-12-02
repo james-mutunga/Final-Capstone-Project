@@ -1,4 +1,4 @@
-# Kenya Tourism 2015–2025: Growing, But Unevenly
+# From Arrival to Safari: How Kenya's Tourism Really Recovered
 
 An analysis of Kenya's tourism sector using the **Kenya National Bureau of Statistics (KNBS) Economic Survey 2026, Chapter 12**.
 
@@ -9,37 +9,38 @@ An analysis of Kenya's tourism sector using the **Kenya National Bureau of Stati
 
 ## The Problem
 
-Kenya welcomed **2.55 million** international visitors in 2025. But tourism is more than one number. It is made up of **international travel, hotels, wildlife and cultural attractions, and conferences**, and these segments are growing at different speeds.
+Kenya's visitors are back after COVID: KNBS reports **2.55 million** international visitors in 2025. But a headline saying "tourism is back" doesn't tell us if every step of a visitor's trip has recovered too.
 
-Looking only at total arrivals hides where growth is real and where it's falling short. This project looks at each segment on its own, and side by side.
+This project follows the visitor's trip in four steps, each with one question:
 
-**Core question:** How are the different segments of Kenya's tourism industry performing, and what do recent trends reveal about their growth, opportunities and areas needing attention?
+| Step | Question | KNBS data |
+|---|---|---|
+| **1. Arrive** | How many came? | International arrivals |
+| **2. Stay** | How full are the hotels? | Hotel bed-nights and occupancy |
+| **3. Visit** | Where do they go? | Parks, reserves and museums |
+| **4. Meet** | Are venues being used? | Conferences and delegates |
 
-## Objectives
+## Goal
 
-1. **Track** how international arrivals have changed from 2015 to 2025.
-2. **Check** whether hotels are keeping up with visitors, or getting ahead of them.
-3. **Compare** how wildlife and cultural attractions are doing.
-4. **Measure** how conference tourism has recovered since the pandemic.
-5. **Build** an interactive dashboard and app that turn the findings into clear takeaways for decision-makers.
+Answer each of the four questions with KNBS data, and turn the answers into a dashboard and app that decision-makers can use.
 
 ## Who This Is For
 
-- **Policymakers and planners:** where to focus marketing and investment
-- **Hotels and investors:** whether new capacity is justified
-- **Attraction managers and tour operators:** which sites are thriving and which are being skipped
-- **Conference organisers and venues:** where the biggest growth opportunity is
+- **Ministry of Tourism and Kenya Tourism Board:** whether visitor growth is holding up, and where marketing should go
+- **Hotel owners and developers:** whether there are enough guests to fill new rooms before building more
+- **Kenya Wildlife Service and National Museums of Kenya:** which sites draw visitors, and which are being skipped
+- **Conference venues (like KICC) and event organisers:** whether international delegates are coming back
 
 ---
 
 ## Key Findings
 
-1. **Demand is growing, but slowing.** Arrivals reached 2.55 million in 2025, but growth halved from 15% (2024) to 6% (2025).
-2. **Hotels are building ahead of demand.** In 2025, available bed-nights grew 17% while occupied bed-nights grew 13%, so occupancy fell to 27.8%, below the 2019 peak of 33.8%.
-3. **Wildlife is pulling ahead of culture.** Parks and reserves recorded about 3.6 times more visits than museums and historical sites, and the gap has widened since 2019.
-4. **Conferences are recovering unevenly.** There were nearly three times as many conferences as in 2019, but international delegates are still 46% below 2019, and venues used only 11.9% of their capacity.
+1. **Arrive: more visitors, but growth is slowing.** Arrivals reached 2.55 million in 2025, but growth halved from 15% (2024) to 6% (2025).
+2. **Stay: hotels are adding rooms faster than guests fill them.** In 2025, available bed-nights grew 17% while occupied bed-nights grew 13%, so occupancy fell to 27.8%, below the 2019 peak of 33.8%.
+3. **Visit: most visitors go to parks, not museums.** Parks and reserves recorded about 3.6 times more visits than museums and historical sites, and the gap has widened since 2019.
+4. **Meet: more conferences, but fewer international delegates.** There were nearly three times as many conferences as in 2019, but international delegates are still 46% below 2019, and venues used only 11.9% of their capacity.
 
-**Main finding:** Kenya's tourism volumes have recovered and are growing, but growth is slowing, capacity is not being fully used, and activity is concentrated in a few places.
+**Main finding:** Kenya's visitors are back, but not every step of their trip has recovered the same way. Growth is slowing, hotels and conference venues have more space than they can fill, and visitors are concentrated in a few places.
 
 ---
 
@@ -50,7 +51,7 @@ Looking only at total arrivals hides where growth is real and where it's falling
 | **Python and pandas** (Jupyter) | Extracting nine tables from the KNBS Excel file, cleaning, validating against KNBS totals, and analysis |
 | **Google BigQuery (SQL)** | Storing the cleaned tables and confirming key findings with seven queries, including `LAG` and a `JOIN` |
 | **Tableau Public** | Overview dashboard with KPIs, and a story walking through each finding |
-| **Streamlit** | A slide-style web app that reads live from BigQuery |
+| **Streamlit** | A slide-style web app (one slide per step of the trip) that reads live from BigQuery and shows the Tableau and notebook charts |
 
 ## Process
 
@@ -69,10 +70,11 @@ Final-Capstone-Project/
 ├── kenya_tourism_analysis.ipynb   # Main analysis notebook (extraction, cleaning, validation, analysis)
 ├── kenya_tourism_analysis.twbx    # Tableau workbook (dashboard and story)
 ├── app.py                         # Streamlit presentation app (reads from BigQuery)
+├── charts/                        # Chart images used in the app (Tableau screenshots and notebook charts)
+├── .streamlit/config.toml         # App theme (dark, green highlight)
 ├── requirements.txt               # Python packages for the app
 ├── project-template.md            # Project write-up
 ├── sql/                           # Seven BigQuery SQL queries
-├── *.png                          # Chart images exported from the notebook
 └── data/                          # Not in the repo (see below)
     ├── raw/                       # KNBS Chapter 12 Excel file
     └── processed/                 # 13 cleaned CSVs exported by the notebook
