@@ -29,6 +29,7 @@ How are different segments of Kenya's tourism industry performing, and what do r
 - **Tableau Public:** interactive charts and dashboards built from thirteen cleaned CSV files exported to `data/processed`.
 - **Google BigQuery (SQL):** nine cleaned tables loaded into a `kenya_tourism` dataset; seven queries in `sql/` reproduce a key finding for each segment (purpose shares, JKIA share, accommodation growth using `LAG`, wildlife vs cultural visits, conference delegate recovery) and use a `JOIN` on `Year` to compare all four segments side by side. Each result matches the pandas analysis.
 - **Data source:** Kenya National Bureau of Statistics (KNBS), Economic Survey 2026, Chapter 12: Tourism Sector (Tables 12.1, 12.2, 12.4, 12.7, 12.8, 12.11, 12.12, 12.12 (2) and 12.13).
+- **Streamlit (deployment):** an interactive web app that queries BigQuery live and shows the KPIs and four segment charts: [View the app](https://kenya-tourism-2025.streamlit.app/)
 
 ---
 
