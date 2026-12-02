@@ -1,3 +1,5 @@
+import os
+
 import altair as alt
 import pandas as pd
 import streamlit as st
@@ -9,8 +11,13 @@ st.set_page_config(page_title="Kenya Tourism 2015–2025", layout="wide")
 
 # Paste your Tableau Public link between the quotes to embed it on the LIVE DASHBOARD tab
 TABLEAU_URL = "https://public.tableau.com/app/profile/james.mutunga/viz/kenya_tourism_analysis/KenyaTourismStory"
+# The address Tableau allows to be shown inside another page (the "views" link, not the profile page)
+TABLEAU_EMBED_URL = "https://public.tableau.com/views/kenya_tourism_analysis/KenyaTourismStory?:showVizHome=no&:embed=true"
 
 DATASET = "organic-depth-515108-s8.kenya_tourism"
+
+# All chart images (Tableau screenshots and notebook charts) live in this folder
+CHARTS = "charts"
 
 # Colours (the same ones used in the Tableau dashboard)
 BLUE, GREY, GREEN, RED, TEAL = "#4e79a7", "#bab0ac", "#59a14f", "#e15759", "#76b7b2"
@@ -194,101 +201,95 @@ capacity_2025 = run_query(f"""
 # =====================================================================
 # HEADER: stays at the top of every slide
 # =====================================================================
-st.title("KENYA TOURISM: GROWING, BUT UNEVENLY")
-st.markdown("What ten years of government data says about where Kenya's tourism is really growing, and where it isn't.")
+st.title("From Arrival to Safari: How Kenya's Tourism Really Recovered")
+st.markdown("Following the visitor's trip to see which parts of Kenya's tourism have truly bounced back.")
 
-kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-kpi1.metric("International Arrivals 2025", f"{total_2025 / 1_000_000:.2f}M",
-            f"{arrivals_growth:+.1f}% vs 2024")
-kpi2.metric("Hotel Occupancy 2025", f"{occupancy['2025']:.1f}%",
-            f"{occupancy_change:+.1f} pp vs 2024")
-kpi3.metric("Wildlife vs Cultural Visits", f"{visit_ratio:.1f}×")
-kpi4.metric("Conference Capacity Used", f"{capacity_2025:.1f}%")
+# =====================================================================
+# NAVIGATION: click a slide to open it; the current one lights up
+# =====================================================================
+SLIDES = ["INTRODUCTION", "PROCESS & DATA", "1. ARRIVE", "2. STAY", "3. VISIT", "4. MEET", "LIVE DASHBOARD"]
+QUESTIONS = {
+    "1. ARRIVE": "How many came?",
+    "2. STAY": "How full are the hotels?",
+    "3. VISIT": "Where do they go?",
+    "4. MEET": "Are venues being used?",
+}
+
+# Remember which slide is open (starts on the Introduction)
+if "slide" not in st.session_state:
+    st.session_state.slide = SLIDES[0]
+
+
+def go_to(name):
+    """Open the slide with this name."""
+    st.session_state.slide = name
+
+
+def go_next():
+    """Open the next slide in the story."""
+    position = SLIDES.index(st.session_state.slide)
+    st.session_state.slide = SLIDES[min(position + 1, len(SLIDES) - 1)]
+
+
+nav_columns = st.columns([1, 1, 1.2, 1.2, 1.2, 1.2, 1])
+for column, name in zip(nav_columns, SLIDES):
+    with column:
+        is_open = st.session_state.slide == name
+        st.button(name, key=f"nav_{name}", on_click=go_to, args=(name,),
+                  type="primary" if is_open else "secondary", use_container_width=True)
+        if name in QUESTIONS:
+            st.caption(QUESTIONS[name])
+
+current = st.session_state.slide
+st.divider()
 
 
 # =====================================================================
-# SLIDES: one tab per slide
+# SLIDES: only the open slide is shown
 # =====================================================================
-slides = st.tabs([
-    "INTRODUCTION",
-    "PROCESS & DATA",
-    "TOURISM DEMAND",
-    "ACCOMMODATION",
-    "ATTRACTIONS",
-    "CONFERENCE TOURISM",
-    "LIVE DASHBOARD",
-])
+
 
 
 # ---------------------------------------------------------------------
 # 1. INTRODUCTION
 # ---------------------------------------------------------------------
-with slides[0]:
-    st.header("What 2.55 Million Visitors Doesn't Tell You")
+if current == "INTRODUCTION":
     st.info(
-        "**Problem statement:** Kenya's tourism segments are growing at different speeds. "
-        "Looking only at total arrivals hides where growth is real and where it's falling short. "
-        "This project looks at each segment on its own, and side by side."
+        "**Problem statement:** Kenya's visitors are back after COVID. But a headline saying "
+        "*'tourism is back'* doesn't tell us if every step of their trip "
+        "(arriving, staying, visiting, meeting) has recovered too."
     )
     st.markdown(
         "**Tourism** is one of Kenya's biggest industries. People come for **the beaches, the safaris** "
         "**and the museums**, and more and more of them come for **conferences**."
     )
     st.markdown(
-        "In 2025, Kenya welcomed **2.55 million** international visitors. On paper, that's great "
-        "news. But look a little closer and the picture changes: **hotels are filling up more slowly**, "
-        "**cultural sites are falling behind**, and **most conference space sits empty**."
+        "According to the **Kenya National Bureau of Statistics (KNBS)**, Kenya welcomed "
+        "**2.55 million** international visitors in 2025. On paper, that's great news. "
+        "But does it hold for every step of the trip? The four questions at the top of this "
+        "page are what I set out to answer."
     )
 
-    st.subheader("My Objectives")
-    st.markdown("""
-1. **Track** how international arrivals have changed from 2015 to 2025.
-2. **Check** whether hotels are keeping up with visitors, or getting ahead of them.
-3. **Compare** how wildlife and cultural attractions are doing.
-4. **Measure** how conference tourism has recovered since the pandemic.
-5. **Build** an interactive dashboard and app that turn the findings into clear takeaways for decision-makers.
-""")
-
-    st.subheader("The Problem With Headline Numbers")
-    st.markdown("When you hear *\"tourism is up\"*, what does that actually tell you?")
-
-    hides, shows = st.columns(2)
-    with hides:
-        st.markdown("**What a headline number hides**")
-        st.markdown("""
-❌ Whether growth is speeding up or slowing down.
-
-❌ Whether hotels are actually filling their rooms.
-
-❌ Which attractions visitors really go to.
-
-❌ Whether conferences have truly recovered.
-""")
-    with shows:
-        st.markdown("**What this analysis shows**")
-        st.markdown("""
-✅ **Growth over time:** arrivals are up, but growth halved in 2025.
-
-✅ **Supply vs demand:** rooms are being added faster than they're filled.
-
-✅ **Where visitors go:** parks vs museums, site by site.
-
-✅ **The full recovery:** more events, but fewer international delegates.
-""")
+    st.subheader("My Goal")
+    st.markdown(
+        "Answer the four questions at the top of this page (how many came, how full the hotels are, "
+        "where visitors go, and whether venues are being used) with KNBS data, and turn the answers "
+        "into a dashboard and app that decision-makers can use."
+    )
 
     st.subheader("Who is this for?")
     st.markdown("""
-- **For policymakers:** See which segments need support, and where to spread marketing beyond Nairobi and the coast.
-- **For hotels and investors:** Check whether new rooms are really needed before you build.
-- **For attraction managers and tour operators:** Find out which sites are thriving and which ones visitors are skipping.
-- **For conference organisers:** See where the biggest opportunity is: bringing international delegates back.
+- **The Ministry of Tourism and the Kenya Tourism Board** can see whether visitor growth is holding up, so they can look beyond the record total and market Kenya beyond Nairobi and the coast.
+- **Hotel owners and developers** can see whether there are enough guests to fill new rooms, so they can check occupancy, not just visitor numbers, before building more.
+- **The Kenya Wildlife Service and the National Museums of Kenya** can see which sites draw visitors and which are skipped, so they can use the parks' pull to bring visitors to museums too.
+- **Conference venues like KICC, and event organisers,** can see whether international delegates are coming back, so they can focus on winning international conferences, whose delegates stay about twice as long.
 """)
 
 
 # ---------------------------------------------------------------------
 # 2. PROCESS & DATA
 # ---------------------------------------------------------------------
-with slides[1]:
+if current == "PROCESS & DATA":
     st.header("How I Built This Project")
     st.markdown(
         "All the data comes from the **Kenya National Bureau of Statistics (KNBS), "
@@ -302,28 +303,47 @@ with slides[1]:
     card(s4, "04 · Visualise", "I built a **Tableau** dashboard and story, and this **Streamlit** app.")
 
     st.subheader("The Data")
-    left, right = st.columns(2)
-    with left:
-        st.markdown("**Where the numbers come from**")
-        data_sources = pd.DataFrame({
-            "Segment": ["Tourism demand", "Accommodation", "Attractions", "Conferences"],
-            "KNBS tables": ["12.1, 12.2, 12.4", "12.7, 12.8", "12.11, 12.12 (2), 12.13", "12.12"],
-            "What it covers": [
-                "Arrivals, reasons for visiting, home countries",
-                "Hotel bed-nights and occupancy",
-                "Visits to parks, reserves and museums",
-                "Conferences and delegates",
-            ],
-        })
-        st.dataframe(data_sources, hide_index=True, use_container_width=True)
-    with right:
-        st.markdown("**All four segments in one table (live from BigQuery)**")
-        st.markdown(
-            "Each KNBS table covers only one segment. To compare them, I **joined** them on "
-            "**Year** in SQL. Now each row shows how every segment did in the same year. "
-            "For example, you can see 2020 hit all four at once, and how each one recovered."
-        )
-        st.dataframe(segments_by_year, hide_index=True, use_container_width=True)
+    st.markdown("**The tables I used**")
+    data_sources = pd.DataFrame({
+        "Step": ["Arrive (tourism demand)", "Stay (accommodation)", "Visit (attractions)", "Meet (conferences)"],
+        "KNBS tables": ["12.1, 12.2, 12.4", "12.7, 12.8", "12.11, 12.12 (2), 12.13", "12.12"],
+        "What it covers": [
+            "Arrivals, reasons for visiting, home countries",
+            "Hotel bed-nights and occupancy",
+            "Visits to parks, reserves and museums",
+            "Conferences and delegates",
+        ],
+    })
+    st.dataframe(data_sources, hide_index=True, use_container_width=True)
+
+    st.subheader("All Four Steps in One Table (joined in SQL)")
+    st.markdown(
+        "I loaded the cleaned tables into **Google BigQuery**. Each table covers only one step, "
+        "so I **joined** them on **Year** in SQL to see all four side by side. "
+        "This table loads live from BigQuery."
+    )
+    # Highlight the COVID years: 2019 and 2021 in orange, the crash year 2020 in red
+    def highlight_covid_years(row):
+        if row["Year"] == "2020":
+            colour = "background-color: #e1575933"
+        elif row["Year"] in ("2019", "2021"):
+            colour = "background-color: #f28e2b33"
+        else:
+            colour = ""
+        return [colour] * len(row)
+
+    st.dataframe(segments_by_year.style.apply(highlight_covid_years, axis=1),
+                 hide_index=True, use_container_width=True)
+
+    st.subheader("Findings From the Joined Data")
+    st.markdown("In **2020**, all four steps crashed at the same time because of COVID:")
+    st.markdown("""
+- **Arrive:** visitors fell from about **2 million** (2019) to under **600,000**.
+- **Stay:** hotel occupancy nearly halved, from **34%** to **18%**.
+- **Visit:** park visits fell from about **3 million** to about **1 million**.
+- **Meet:** conferences fell from about **5,000** to about **1,200**.
+""")
+    st.markdown("Every step after this is measured by how far it has come back since then.")
 
     st.caption(
         "Limitations: 2025 figures are provisional. Attraction figures count visits, not unique "
@@ -334,217 +354,181 @@ with slides[1]:
 # ---------------------------------------------------------------------
 # 3. TOURISM DEMAND
 # ---------------------------------------------------------------------
-with slides[2]:
-    st.header("Growing, But Slowing Down")
-    st.markdown(
-        "Kenya's international arrivals have bounced back strongly since the pandemic. "
-        "In 2025, **2.55 million** visitors arrived, the highest in the period."
-    )
-    st.markdown(
-        "But growth is losing speed. In 2024, arrivals jumped by **15%**. In 2025, "
-        "they rose by just **6%**, less than half the pace. Here's what you need to know:"
-    )
+if current == "1. ARRIVE":
+    st.header("International Arrivals")
+    st.caption("All figures: KNBS Economic Survey 2026, Tables 12.1 and 12.2. 2025 figures are provisional.")
 
-    c1, c2, c3 = st.columns(3)
-    card(c1, "✈️ JKIA is the main gateway",
-         f"**{entry_points.loc[0, 'JKIA']}%** of visitors land at JKIA in Nairobi. But Moi "
-         "International Airport in Mombasa is growing fastest, up **50%** since 2023.")
-    card(c2, "🏖️ Most people come on holiday",
-         "Holiday travel makes up **48%** of arrivals. Business travel grew fastest "
-         "since 2023 (**+30%**), while transit **fell 18%**.")
-    card(c3, "📅 August is the busiest month",
-         "August had the most arrivals in both 2024 and 2025. March 2025 was the only "
-         "month with fewer visitors than the year before.")
+    # Each finding first, then the chart it comes from, one below the other.
+    # The charts sit in the middle column so they aren't too big.
+    _, middle, _ = st.columns([1, 3, 1])
 
-    st.subheader("The Numbers")
-    left, right = st.columns(2)
-    with left:
-        st.markdown("**Total arrivals, 2023–2025**")
-        st.bar_chart(arrivals_by_year, x="Year", y="Arrivals", color=BLUE, height=320)
-    with right:
-        st.markdown("**Arrivals by month, 2024 vs 2025**")
-        monthly_chart = alt.Chart(monthly_long).mark_line(point=True).encode(
-            x=alt.X("Month:N", sort=MONTHS, title=None),
-            y=alt.Y("Arrivals:Q", title="Arrivals"),
-            color=alt.Color("Year:N", scale=alt.Scale(range=[GREY, BLUE])),
-            tooltip=["Month", "Year", alt.Tooltip("Arrivals", format=",")],
-        ).properties(height=320)
-        st.altair_chart(monthly_chart, use_container_width=True)
+    with middle:
+        # 1. How many came
+        card(middle, "1. 📈 Arrivals keep rising",
+             "**2.55 million** visitors in 2025, up from **2.1 million** (2023) and **2.4 million** (2024).")
+        st.image(f"{CHARTS}/arrive_demand_trend.png", use_container_width=True)
+        st.divider()
 
-    st.markdown("**Why people come, 2015–2025**")
-    st.line_chart(purpose, x="Year", y=["Holiday", "Business", "Transit", "Other"],
-                  color=[RED, BLUE, GREEN, TEAL], y_label="Visitors", height=320)
-    st.caption("Source: KNBS Economic Survey 2026, Tables 12.1 and 12.2. 2025 figures are provisional.")
+        # 2. How fast it's growing
+        card(middle, "2. 🐢 But growth has halved",
+             "Arrivals grew **15%** in 2024, but only **6%** in 2025.")
+        st.image(f"{CHARTS}/tourism_demand_growth.png", use_container_width=True)
+        st.divider()
+
+        # 3. Why they come
+        card(middle, "3. 🏖️ Most people come on holiday",
+             "Holiday travel makes up **48%** of arrivals. Business travel grew fastest "
+             "since 2023 (**+30%**), while transit **fell 18%**.")
+        if os.path.exists(f"{CHARTS}/arrive_purpose.png"):
+            st.image(f"{CHARTS}/arrive_purpose.png", use_container_width=True)
+        else:
+            # Until the Tableau screenshot is saved, show the same data from BigQuery
+            st.line_chart(purpose, x="Year", y=["Holiday", "Business", "Transit", "Other"],
+                          color=[RED, BLUE, GREEN, TEAL], y_label="Visitors", height=260)
 
 
 # ---------------------------------------------------------------------
 # 4. ACCOMMODATION
 # ---------------------------------------------------------------------
-with slides[3]:
-    st.header("More Rooms Than Guests")
-    st.markdown(
-        "Hotels are busier than ever. Occupied bed-nights nearly **doubled** in ten years, "
-        "from **5.88 million** in 2015 to **11.56 million** in 2025."
-    )
-    st.markdown(
-        "So why did occupancy go *down*? Because new rooms are being added even faster than "
-        "guests are arriving. Here's what you need to know:"
-    )
+if current == "2. STAY":
+    st.header("Hotels and Accommodation")
+    st.caption("All figures: KNBS Economic Survey 2026, Tables 12.7 and 12.8. 2025 figures are provisional.")
 
-    c1, c2, c3 = st.columns(3)
-    card(c1, "🛏️ Supply is outpacing demand",
-         "In 2025, available bed-nights grew by **17%**, but occupied bed-nights grew by "
-         "only **13%**. More rooms, but not enough guests to fill them.")
-    card(c2, "📉 Occupancy hasn't fully recovered",
-         "Occupancy dropped from **29%** in 2024 to **28%** in 2025. That's still well below "
-         "the 2019 peak of **34%**.")
-    card(c3, "🏝️ The coast does the heavy lifting",
-         "**Coastal Beach** alone accounts for **43%** of occupied bed-nights. Coastal "
-         "Hinterland is growing fastest, but from a very small base.")
+    # Each finding first, then the chart it comes from, one below the other.
+    _, middle, _ = st.columns([1, 3, 1])
 
-    st.subheader("The Numbers")
-    left, right = st.columns(2)
-    with left:
-        st.markdown("**Bed-nights filled vs left empty, 2015–2025**")
-        st.bar_chart(accommodation, x="Year", y=["Unoccupied", "Occupied"],
-                     color=[GREY, BLUE], y_label="Bed-nights", height=260)
-        st.markdown("**Occupancy rate (%)**")
-        st.line_chart(accommodation, x="Year", y="Occupancy_Rate",
-                      color=RED, y_label="Occupancy (%)", height=200)
-    with right:
-        st.markdown("**Where hotel guests stay: occupied bed-nights by zone, 2025**")
-        ranked_bar(zones, "Tourism_Zone", "Occupied_Bed_Nights", "Occupied bed-nights", BLUE)
-        st.markdown(
-            "Six of the ten zones are now busier than in 2019. Four, including Western and "
-            "Northern, are still behind."
-        )
-    st.caption("Source: KNBS Economic Survey 2026, Tables 12.7 and 12.8. 2025 figures are provisional.")
+    with middle:
+        # 1. Hotels are busier, but not fuller
+        card(middle, "1. 🛏️ Busier hotels, but not fuller ones",
+             "Occupied bed-nights nearly **doubled**, from almost **6 million** (2015) to about **11.5 million** (2025). "
+             "But occupancy was only **28%** in 2025, still below the 2019 peak of **34%**.")
+        st.image(f"{CHARTS}/stay_supply.png", use_container_width=True)
+        st.divider()
+
+        # 2. Why: rooms are growing faster than guests
+        card(middle, "2. 📉 Rooms are growing faster than guests",
+             "In 2025, available bed-nights grew **17%**, but occupied bed-nights grew only **13%**. "
+             "So occupancy slipped from **28.9%** to **27.8%**.")
+        st.image(f"{CHARTS}/accommodation_capacity_vs_demand.png", use_container_width=True)
+        st.divider()
+
+        # 3. Where guests stay
+        card(middle, "3. 🏝️ The coast does the heavy lifting",
+             "**Coastal Beach** alone accounts for **43%** of occupied bed-nights, "
+             "followed by **Nairobi High Class** hotels.")
+        st.image(f"{CHARTS}/stay_zones.png", use_container_width=True)
 
 
 # ---------------------------------------------------------------------
 # 5. ATTRACTIONS
 # ---------------------------------------------------------------------
-with slides[4]:
-    st.header("Wildlife Is Pulling Ahead")
-    st.markdown(
-        "Kenya is famous for its wildlife, and the numbers show it. In 2025, parks and reserves "
-        "recorded **3.95 million visits**, compared with **1.11 million** at museums and historical sites."
-    )
-    st.markdown(
-        "That's about **3.6 times** more, and the gap is getting wider. Here's what you need to know:"
-    )
+if current == "3. VISIT":
+    st.header("Parks and Museums")
+    st.caption("All figures: KNBS Economic Survey 2026, Tables 12.11 and 12.13. "
+               "Figures count visits, not unique visitors. 2025 figures are provisional.")
 
-    c1, c2, c3 = st.columns(3)
-    card(c1, "🦁 Wildlife is well past its 2019 level",
-         "Park visits are **33% higher** than in 2019. Museum visits are only **12% higher**, "
-         "and they dipped **4%** in 2025.")
-    card(c2, "📍 Nairobi leads, the Mara slips",
-         "Nairobi National Park and the Nairobi Mini Orphanage were the most visited in 2025. "
-         "Masai Mara visits have **roughly halved** since 2023.")
-    card(c3, "🏛️ Culture depends on a few sites",
-         "Just **six museum sites** take **91%** of all cultural visits. Some smaller sites are "
-         "fading: Hyrax Hill has lost over **90%** of its 2019 visitors.")
+    # Each finding first, then the chart it comes from, one below the other.
+    _, middle, _ = st.columns([1, 3, 1])
 
-    st.subheader("The Numbers")
-    st.markdown("**Wildlife vs cultural visits, 2015–2025**")
-    st.line_chart(attraction_trend, x="Year", y=["Wildlife", "Cultural"],
-                  color=[GREEN, GREY], y_label="Visits", height=300)
+    with middle:
+        # 1. Parks have recovered further than museums
+        card(middle, "1. 🦁 Parks have bounced back further than museums",
+             "Park visits are **33% higher** than in 2019 (about 3 million → almost 4 million). Museum visits "
+             "are only **12% higher** (about 1 million → 1.1 million), and they dipped **4%** in 2025.")
+        st.image(f"{CHARTS}/visit_wildlife_culture.png", use_container_width=True)
+        st.divider()
 
-    left, right = st.columns(2)
-    with left:
-        st.markdown("**Most-visited parks and reserves, 2025**")
-        ranked_bar(top_parks, "Park_Reserve", "Visits_2025", "Visits", GREEN)
-    with right:
-        st.markdown("**Most-visited museums and historical sites, 2025**")
-        ranked_bar(top_museums, "Museum_Site", "Visits_2025", "Visits", GREY)
-    st.caption("Source: KNBS Economic Survey 2026, Tables 12.11 and 12.13. "
-               "Figures count visits, not unique visitors.")
+        # 2. The size of the gap
+        card(middle, "2. 📏 Parks get 3.6 times more visits",
+             "In 2025, parks and reserves recorded almost **4 million** visits, compared with "
+             "about **1.1 million** at museums and historical sites.")
+        st.image(f"{CHARTS}/wildlife_vs_cultural_attractions.png", use_container_width=True)
+        st.divider()
+
+        # 3. Which parks
+        card(middle, "3. 📍 Nairobi leads the parks",
+             "**Nairobi National Park** and the **Nairobi Mini Orphanage** were the most visited "
+             "wildlife attractions in 2025.")
+        st.image(f"{CHARTS}/visit_parks.png", use_container_width=True)
+        st.divider()
+
+        # 4. Which museums
+        card(middle, "4. 🏛️ One museum leads the cultural sites",
+             "The **Nairobi National Museum** is the most visited cultural site, far ahead of the rest.")
+        st.image(f"{CHARTS}/visit_museums.png", use_container_width=True)
 
 
 # ---------------------------------------------------------------------
 # 6. CONFERENCE TOURISM
 # ---------------------------------------------------------------------
-with slides[5]:
-    st.header("More Events, Smaller Crowds")
-    st.markdown(
-        "Conference tourism has boomed since the pandemic. Kenya hosted **13,669** conferences "
-        "in 2025, almost **three times** as many as in 2019."
-    )
-    st.markdown(
-        "But the total number of delegates rose by only **4%** over the same period. "
-        "So there are far more events, but each one is much smaller. Here's what you need to know:"
-    )
+if current == "4. MEET":
+    st.header("Conferences and Events")
+    st.caption("All figures: KNBS Economic Survey 2026, Table 12.12. 2025 figures are provisional.")
 
-    c1, c2, c3 = st.columns(3)
-    card(c1, "🏢 Local events drive the boom",
-         "Local conferences grew from **4,743** in 2019 to **12,671** in 2025. International "
-         "conferences rose from **218** to **998**.")
-    card(c2, "🌍 International delegates are missing",
-         "There were **38,705** international delegates in 2025, still **46% below** "
-         "2019. They also stay about twice as long as local delegates.")
-    card(c3, "🪑 Most capacity sits empty",
-         "Venues used **under 12%** of their capacity in 2025. Even at its best, in 2019, it was only **13%**.")
+    # Each finding first, then the chart it comes from, one below the other.
+    _, middle, _ = st.columns([1, 3, 1])
 
-    st.subheader("The Numbers")
-    left, right = st.columns(2)
-    with left:
-        st.markdown("**Local vs international conferences, 2015–2025**")
-        st.bar_chart(conferences, x="Year", y="Conferences", color="Category",
-                     stack=False, y_label="Conferences", height=340)
-    with right:
-        st.markdown("**International delegates, 2015–2025**")
-        st.line_chart(international_delegates, x="Year", y="Delegates",
-                      color=BLUE, y_label="Delegates", height=340)
+    with middle:
+        # 1. More events than ever
+        card(middle, "1. 🏢 More conferences than ever",
+             "Kenya hosted almost **14,000** conferences in 2025, nearly **three times** as many as in 2019. "
+             "Local conferences rose from about **4,700** to about **12,700**, and international ones from about **200** to about **1,000**.")
+        st.image(f"{CHARTS}/meet_events.png", use_container_width=True)
+        st.divider()
 
-    st.markdown("**Share of conference capacity used, 2017–2025 (%)**")
-    st.bar_chart(capacity_trend, x="Year", y="Capacity_Used", color=GREY,
-                 y_label="Capacity used (%)", height=260)
-    st.markdown("Even in the best year, nearly **9 out of 10** conference spaces went unused.")
-    st.caption("Source: KNBS Economic Survey 2026, Table 12.12. 2025 figures are provisional.")
+        # 2. But fewer international delegates
+        card(middle, "2. 🌍 But international delegates are missing",
+             "There were about **39,000** international delegates in 2025, down from about **72,000** in 2019. "
+             "That's still **46% below** pre-COVID levels.")
+        st.image(f"{CHARTS}/conference_tourism_recovery.png", use_container_width=True)
+        st.divider()
+
+        # 3. Venues sit mostly empty
+        card(middle, "3. 🪑 Most conference space sits empty",
+             "Venues used only **12%** of their capacity in 2025. Even at its best, in 2019, it was **13%**.")
+        st.image(f"{CHARTS}/meet_capacity.png", use_container_width=True)
 
 
 # ---------------------------------------------------------------------
 # 7. LIVE DASHBOARD
 # ---------------------------------------------------------------------
-with slides[6]:
-    st.header("How to Use This Dashboard")
-    st.markdown("The interactive dashboard and story are built in Tableau Public. Here's how to get around:")
+if current == "LIVE DASHBOARD":
+    # 1. How to use the dashboard
+    st.header("The Interactive Dashboard")
+    st.subheader("How to Use It")
     st.markdown("""
-1. **Start with the KPIs:** the top row gives you the headline for each segment.
+1. **Follow the story:** use the arrows at the top to walk through each finding.
 2. **Hover over any chart:** you'll see the exact figure for each year.
-3. **Follow the story:** use the arrows at the top of the story to walk through each finding.
-4. **Explore the sites:** on the parks and museums pages, use the slider to show more or fewer sites, and switch **Ranking Order** between **Top** and **Bottom** to see the most- or least-visited ones.
+3. **Explore the sites:** on the parks and museums pages, use the slider to show more or fewer sites, and switch **Ranking Order** between **Top** and **Bottom**.
 """)
 
-    st.subheader("The Interactive Dashboard")
-    if TABLEAU_URL:
-        joiner = "&" if "?" in TABLEAU_URL else "?"
-        components.iframe(f"{TABLEAU_URL}{joiner}:showVizHome=no&:embed=true",
-                          height=900, scrolling=True)
-        st.link_button("Open in Tableau Public", TABLEAU_URL)
-    else:
-        st.warning("Add your Tableau Public link to TABLEAU_URL at the top of app.py to show the dashboard here.")
+    # 2. The dashboard itself
+    components.iframe(TABLEAU_EMBED_URL, height=850, scrolling=True)
+    st.link_button("Open in Tableau Public", TABLEAU_URL)
 
-    st.subheader("Key Insights Discovered")
-    st.markdown("""
-**1. Growth is real, but slowing**
+    # 3. Conclusion: what does this tell us?
+    st.divider()
+    st.header("So, What Does This Tell Us?")
+    st.markdown("### Kenya's visitors are back. But not every step of their trip has recovered the same way.")
 
-Arrivals hit 2.55 million in 2025, but growth halved, from 15% to 6%. The boom after the pandemic is levelling off.
+    c1, c2 = st.columns(2)
+    card(c1, "1. ARRIVE: More visitors are coming, but the increase is getting smaller",
+         "**2.55 million** visitors in 2025, but growth fell from **15%** to **6%**.")
+    card(c2, "2. STAY: Hotels are adding rooms faster than guests are filling them",
+         "Rooms grew faster than guests, so occupancy slipped to **28%**, below 2019's **34%**.")
+    c3, c4 = st.columns(2)
+    card(c3, "3. VISIT: Most visitors go to the parks, not the museums",
+         "Parks get **3.6 times** more visits than museums, and the gap is growing.")
+    card(c4, "4. MEET: There are more conferences, but fewer international delegates",
+         "Conferences nearly **tripled**, but international delegates are still **46%** down, "
+         "and venues use only **12%** of their space.")
 
-**2. Hotels are building ahead of demand**
-
-Rooms grew faster than guests (17% vs 13%), so occupancy slipped to 28%. Investors should look at occupancy, not just visitor numbers.
-
-**3. Wildlife wins, culture is left behind**
-
-Parks get 3.6 times more visits than museums, and the gap is widening. A few big sites carry most of the traffic.
-
-**4. Conferences need international delegates back**
-
-There are nearly three times as many events as in 2019, but international delegates are still 46% down. They stay longer, so they're the biggest opportunity.
-""")
-    st.success(
-        "**The big picture:** Kenya's tourism has recovered and is still growing. But growth is slowing, "
-        "a lot of capacity sits unused, and activity is concentrated in a few places."
-    )
     st.caption("Source: KNBS Economic Survey 2026, Chapter 12. 2025 figures are provisional.")
+
+
+# =====================================================================
+# NEXT: move on to the next slide in the story
+# =====================================================================
+st.divider()
+if current != SLIDES[-1]:
+    st.button("Next →", on_click=go_next, type="primary")
