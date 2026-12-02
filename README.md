@@ -3,7 +3,7 @@
 An analysis of Kenya's tourism sector using the **Kenya National Bureau of Statistics (KNBS) Economic Survey 2026, Chapter 12**.
 
 - **Live app (presentation):** https://kenya-tourism-2025.streamlit.app
-- **Tableau dashboard and story:** https://public.tableau.com:9443/views/kenya_tourism_analysis/KenyaTourismStory?:language=en-US&publish=yes&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link
+- **Tableau dashboard and story:** https://public.tableau.com/app/profile/james.mutunga/viz/kenya_tourism_analysis/KenyaTourismStory
 
 ---
 
