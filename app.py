@@ -300,7 +300,7 @@ if current == "PROCESS & DATA":
     s1, s2, s3, s4 = st.columns(4)
     card(s1, "01 · Extract", "I pulled **nine tables** out of the KNBS Excel file using Python.")
     card(s2, "02 · Check", "I checked every table against KNBS's own totals, so the numbers are right.")
-    card(s3, "03 · Query", "I loaded the clean tables into **BigQuery** and confirmed my findings with SQL.")
+    card(s3, "03 · Store & Query", "I stored the clean tables in **BigQuery** and confirmed my findings with SQL.")
     card(s4, "04 · Visualise", "I built a **Tableau** dashboard and story, and this **Streamlit** app.")
 
     st.subheader("The Data")
@@ -319,7 +319,7 @@ if current == "PROCESS & DATA":
 
     st.subheader("All Four Steps in One Table (joined in SQL)")
     st.markdown(
-        "I loaded the cleaned tables into **Google BigQuery**. Each table covers only one step, "
+        "All my cleaned tables are **stored in Google BigQuery**. Each table covers only one step, "
         "so I **joined** them on **Year** in SQL to see all four side by side. "
         "This table loads live from BigQuery."
     )
