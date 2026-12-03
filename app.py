@@ -479,8 +479,7 @@ if current == "4. MEET":
 
         # 2. But fewer international delegates
         card(middle, "2. 🌍 But international delegates are missing",
-             "The bars show conferences again, but the **red line at the top** tells the real story: "
-             "about **39,000** international delegates in 2025, down from about **72,000** in 2019. "
+             "There were about **39,000** international delegates in 2025, down from about **72,000** in 2019. "
              "That's still **46% below** pre-COVID levels.")
         st.image(f"{CHARTS}/conference_tourism_recovery.png", use_container_width=True)
         st.divider()
