@@ -279,10 +279,10 @@ if current == "INTRODUCTION":
 
     st.subheader("Who is this for?")
     st.markdown("""
-- **The Ministry of Tourism and the Kenya Tourism Board** can see whether visitor growth is holding up, so they can look beyond the record total and market Kenya beyond Nairobi and the coast.
-- **Hotel owners and developers** can see whether there are enough guests to fill new rooms, so they can check occupancy, not just visitor numbers, before building more.
-- **The Kenya Wildlife Service and the National Museums of Kenya** can see which sites draw visitors and which are skipped, so they can use the parks' pull to bring visitors to museums too.
-- **Conference venues like KICC, and event organisers,** can see whether international delegates are coming back, so they can focus on winning international conferences, whose delegates stay about twice as long.
+- **Ministry of Tourism & Kenya Tourism Board:** look past the record total, and market beyond Nairobi and the coast.
+- **Hotel owners & developers:** check occupancy, not just visitor numbers, before building more rooms.
+- **Kenya Wildlife Service & National Museums of Kenya:** use the parks' popularity to bring visitors to museums too.
+- **Conference venues (like KICC) & organisers:** win more international conferences, since those delegates stay about twice as long.
 """)
 
 
