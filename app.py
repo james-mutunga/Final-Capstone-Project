@@ -295,6 +295,7 @@ if current == "PROCESS & DATA":
         "All the data comes from the **Kenya National Bureau of Statistics (KNBS), "
         "Economic Survey 2026**. It covers 2015 to 2025."
     )
+    st.markdown("To answer the four questions, I followed **four steps**:")
 
     s1, s2, s3, s4 = st.columns(4)
     card(s1, "01 · Extract", "I pulled **nine tables** out of the KNBS Excel file using Python.")
@@ -478,7 +479,8 @@ if current == "4. MEET":
 
         # 2. But fewer international delegates
         card(middle, "2. 🌍 But international delegates are missing",
-             "There were about **39,000** international delegates in 2025, down from about **72,000** in 2019. "
+             "The bars show conferences again, but the **red line at the top** tells the real story: "
+             "about **39,000** international delegates in 2025, down from about **72,000** in 2019. "
              "That's still **46% below** pre-COVID levels.")
         st.image(f"{CHARTS}/conference_tourism_recovery.png", use_container_width=True)
         st.divider()
